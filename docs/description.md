@@ -61,8 +61,6 @@ Le gérant peut aussi consulter l'historique des séances pour savoir combien de
 
 - Le nombre de places vendues est toujours connu, car le cinéma compte chaque billet vendu : au minimum, il vaut 0.
 
-- La capacité est aussi recopiée dans chaque séance, pour que la base puisse refuser plus de places vendues que de sièges.
-
 - Le prix d'une séance est toujours connu et strictement supérieur à 0, car une séance n'est enregistrée qu'une fois son prix fixé, et elle n'est jamais gratuite.
 
 ## Limites connues
@@ -70,6 +68,8 @@ Le gérant peut aussi consulter l'historique des séances pour savoir combien de
 <!-- Ce que votre modèle ne gère pas (encore). -->
 
 - La base n'oblige pas un cinéma à avoir au moins une salle, car le cinéma doit être créé avant ses salles.
+
+- On peut vendre plus de places que la capacité d'une salle, car la capacité est dans la table Salle et la base ne peut pas la comparer aux places vendues de la séance.
 
 - Deux séances peuvent se chevaucher dans une même salle (par exemple 20 h et 21 h pour un film de 2 h), car la base bloque seulement deux séances qui commencent à la même heure.
 
