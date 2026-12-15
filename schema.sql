@@ -67,19 +67,28 @@ CREATE TABLE seance (
     UNIQUE (id_salle, debut)
 );
 
-
-
-
-
-
-
 -- ---------------------------------------------------------------------
 -- Contrat imposé : ces trois vues, avec exactement ces noms de colonnes.
 -- Le vérificateur calcule les résultats attendus à partir d'elles.
 -- ---------------------------------------------------------------------
 -- CREATE VIEW v_cinema AS SELECT ... AS cinema FROM ...;
+CREATE VIEW v_cinema AS
+SELECT nom AS cinema FROM cinema;
+
 -- CREATE VIEW v_film   AS SELECT ... AS film, ... AS genre, ... AS duree_min FROM ...;
+CREATE VIEW v_film AS 
+SELECT f.titre AS film, g.nom AS genre, f.duree_min
+FROM film f JOIN genre g ON f.id_genre = g.id_genre;
+
+
+
 -- CREATE VIEW v_seance AS SELECT ... AS cinema, ... AS salle, ... AS film,
 --                                ... AS debut, ... AS capacite,
 --                                ... AS places_vendues, ... AS prix
 --                         FROM ...;
+CREATE VIEW v_seance AS
+SELECT c.nom AS cinema, sa.nom AS salle, f.titre AS film, s.debut, sa.capacite, s.places_vendues, s.prix
+FROM seance s
+JOIN salle sa ON sa.id_salle = s.id_salle
+JOIN cinema c ON sa.id_cinema = c.id_cinema
+JOIN film f ON f.id_film = s.id_film;
