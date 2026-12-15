@@ -10,3 +10,5 @@
 4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
 
 5. **Ce que j'aurais dû préciser dans le prompt** :
+
+-- soit documenté au fur et à mesure, soit une proposition que l'ia donnerait.

@@ -3,3 +3,4 @@
 -- Exécuté juste après schema.sql. Privilégiez les cas métier (voir le
 -- README) plutôt que le volume.
 -- =====================================================================
+-- commentaire de moi : donnée à mettre dans les tableaux 

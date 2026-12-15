@@ -12,3 +12,6 @@
 
 -- @accepte séance à prix inconnu
 -- INSERT INTO ... ;
+
+
+-- commentaire de moi : supprimé test prix inconnu et mettre mes propres tests

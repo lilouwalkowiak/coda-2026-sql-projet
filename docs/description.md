@@ -49,6 +49,8 @@ Le gérant peut aussi consulter l'historique des séances pour savoir combien de
      phrase + pourquoi. Exemple : « Une séance ne projette qu'un film : les
      doubles programmes sont hors sujet. » -->
 
+- Un cinéma a une adresse unique car un même bâtiment n'accueille qu'un seul cinéma.
+
 - Une salle a une capacité d'au moins 1 place, car une salle sans siège n'a pas de sens et on ne pourrait pas calculer son taux de remplissage.
 
 - Un genre a un nom unique, car on évite les doublons : un même genre ne doit exister qu'une seule fois.
@@ -56,6 +58,8 @@ Le gérant peut aussi consulter l'historique des séances pour savoir combien de
 - Un film n'a qu'un seul genre, car le sujet donne un seul genre à chaque film.
 
 - Un film dure au moins 1 minute, car un film de 0 minute n'a pas de sens.
+
+- Un film ne peut pas être sorti avant 1895, car c'est la date de la naissance du cinéma, avec la première projection publique des frères Lumière.
 
 - Chaque film a un numéro (id_film) : les séances utilisent ce numéro, donc si on corrige un titre, on ne le change qu'une seule fois, dans la table Film.
 

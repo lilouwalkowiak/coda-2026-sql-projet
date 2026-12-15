@@ -3,7 +3,7 @@
 <!-- Diagramme entité-relation en Mermaid (rendu par GitHub). -->
 
 ```mermaid
-    erDiagram
+erDiagram
     CINEMA ||--o{ SALLE : "possède"
     SALLE ||--o{ SEANCE : "accueille"
     FILM ||--o{ SEANCE : "est projeté dans"
@@ -30,7 +30,7 @@
     FILM {
         int id_film PK
         text titre
-        int duree
+        int duree_min
         int annee_sortie
         int id_genre FK
     }
@@ -49,14 +49,14 @@
 
 <!-- Lisez chaque relation dans les deux sens, en français. -->
 
-- Un cinéma possède 0 ou plusieurs salles. (La règle métier demande au moins une salle, mais la base ne peut pas l'imposer.)
-- Une salle appartient à 1 seul cinéma.
+- Un cinéma possède 0 ou plusieurs (0,n) salles. (La règle métier demande au moins une salle, mais la base ne peut pas l'imposer.)
+- Une salle appartient à 1 seul cinéma (1,1).
 
-- Une salle accueille 0 ou plusieurs séances (une salle qui vient d'ouvrir n'en a pas encore).
-- Une séance a lieu dans 1 seule salle.
+- Une salle accueille 0 ou plusieurs (0,n) séances (une salle qui vient d'ouvrir n'en a pas encore).
+- Une séance a lieu dans 1 seule salle (1,1).
 
-- Un film est projeté dans 0 ou plusieurs séances (un film peut ne pas être programmé).
-- Une séance projette 1 seul film.
+- Un film est projeté dans 0 ou plusieurs (0,n) séances (un film peut ne pas être programmé).
+- Une séance projette 1 seul film (1,1).
 
-- Un genre classe 0 ou plusieurs films (un genre peut être créé avant ses films).
-- Un film a 1 seul genre.
+- Un genre classe 0 ou plusieurs (0,n) films (un genre peut n'avoir encore aucun film).
+- Un film a 1 seul genre (1,1).

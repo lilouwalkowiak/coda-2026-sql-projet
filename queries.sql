@@ -18,3 +18,5 @@
 
 
 -- Q5 Top 3 des films par places vendues, ex æquo compris (film, places_vendues)
+
+--Q4 demande la liste des films qui n'ont aucune séance à moins de 7 € pendant la semaine du 11 au 17 janvier.
