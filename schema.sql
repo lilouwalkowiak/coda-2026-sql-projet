@@ -78,7 +78,8 @@ SELECT nom AS cinema FROM cinema;
 -- CREATE VIEW v_film   AS SELECT ... AS film, ... AS genre, ... AS duree_min FROM ...;
 CREATE VIEW v_film AS 
 SELECT f.titre AS film, g.nom AS genre, f.duree_min
-FROM film f JOIN genre g ON f.id_genre = g.id_genre;
+FROM film f INNER JOIN genre g ON f.id_genre = g.id_genre;
+-- INNER JOIN suffit : un film a forcément un genre, donc aucun film n'est perdu
 
 
 
@@ -89,6 +90,8 @@ FROM film f JOIN genre g ON f.id_genre = g.id_genre;
 CREATE VIEW v_seance AS
 SELECT c.nom AS cinema, sa.nom AS salle, f.titre AS film, s.debut, sa.capacite, s.places_vendues, s.prix
 FROM seance s
-JOIN salle sa ON sa.id_salle = s.id_salle
-JOIN cinema c ON sa.id_cinema = c.id_cinema
-JOIN film f ON f.id_film = s.id_film;
+INNER JOIN salle sa ON sa.id_salle = s.id_salle
+INNER JOIN cinema c ON sa.id_cinema = c.id_cinema
+INNER JOIN film f ON f.id_film = s.id_film;
+-- INNER JOIN suffit : une séance a forcément une salle et un film,
+-- et une salle a forcément un cinéma, donc aucune séance n'est perdue
