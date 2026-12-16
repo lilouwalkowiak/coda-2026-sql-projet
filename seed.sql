@@ -79,7 +79,8 @@ INSERT INTO seance (id_seance, debut, prix, places_vendues, id_salle, id_film) V
     -- cas : séance à moins de 7 € dans la semaine (Q4)
     -- à égalité avec Taxi Driver (3e place de Q5)
     (10, '2027-01-13 10:00', 4.50, 8, 20, 10),
-    -- cas : Dune 3 a 3 séances dans la semaine, mais dans 2 cinémas seulement
-    -- (Pathé deux fois, Olympia) : ne doit pas apparaître dans Q3
+    -- cas : Dune 3 a 3 séances dans la semaine (n° 4, 11 et 12),
+    -- mais dans 2 cinémas seulement (Pathé deux fois, Olympia) :
+    -- ne doit pas apparaître dans Q3
     (11, '2027-01-15 14:00', 9.50, 20, 5, 1),
     (12, '2027-01-16 20:00', 9.50, 20, 15, 1);
